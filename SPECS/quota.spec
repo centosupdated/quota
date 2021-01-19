@@ -10,7 +10,7 @@
 Name:       quota
 Epoch:      1
 Version:    4.04
-Release:    11%{?dist}
+Release:    12%{?dist}
 Summary:    System administration tools for monitoring users' disk usage
 # quota_nld.c, quotaio_xfs.h:       GPLv2
 # bylabel.c copied from util-linux: GPLv2+
@@ -92,6 +92,14 @@ Patch14: quota-4.04-quotackeck-Fix-a-directory-descriptor-leak-in-scan_d.patch
 # Fix a descriptor leak, bug #1602674, proposed to upstream,
 # <https://sourceforge.net/p/linuxquota/bugs/129/>
 Patch15: quota-4.04-xqmstats-Fix-a-file-descriptor-leak-in-main.patch
+# Pass quota type for Q_XFS_GETQSTAT, bug #1898549, in upstream after 4.05
+Patch16: quota-4.05-quota-tools-pass-quota-type-to-QCMD-for-Q_XFS_GETQST.patch
+# 1/2 Support setting individual grace times for XFS, bug #1898549,
+# in upstream after 4.05
+Patch17: quota-4.05-quota-tools-Set-FS_DQ_TIMER_MASK-for-individual-xfs-.patch
+# 2/2 Support setting individual grace times for XFS, bug #1898549,
+# in upstream after 4.05
+Patch18: quota-4.05-Fix-limits-setting-on-XFS-filesystem.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  bash
@@ -223,6 +231,9 @@ Linux/UNIX environment.
 %patch13 -p1
 %patch14 -p1
 %patch15 -p1
+%patch16 -p1
+%patch17 -p1
+%patch18 -p1
 # Regenerate build scripts
 autoreconf -f -i
 
@@ -367,6 +378,9 @@ make check
 
 
 %changelog
+* Wed Nov 18 2020 Petr Pisar <ppisar@redhat.com> - 1:4.04-12
+- Support setting individual grace times for XFS (bug #1898549)
+
 * Wed Sep 02 2020 Petr Pisar <ppisar@redhat.com> - 1:4.04-11
 - Require libtirpc-devel by quota-devel because of rpc/rpc.h (bug #1868671)
 
