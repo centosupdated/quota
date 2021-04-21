@@ -10,7 +10,7 @@
 Name:       quota
 Epoch:      1
 Version:    4.04
-Release:    12%{?dist}
+Release:    13%{?dist}
 Summary:    System administration tools for monitoring users' disk usage
 # quota_nld.c, quotaio_xfs.h:       GPLv2
 # bylabel.c copied from util-linux: GPLv2+
@@ -100,6 +100,8 @@ Patch17: quota-4.05-quota-tools-Set-FS_DQ_TIMER_MASK-for-individual-xfs-.patch
 # 2/2 Support setting individual grace times for XFS, bug #1898549,
 # in upstream after 4.05
 Patch18: quota-4.05-Fix-limits-setting-on-XFS-filesystem.patch
+# Add support for HPE XFS, bug #1945408, in upstream 4.05
+Patch19: quota-4.04-Aadd-HPE-XFS-support.patch
 BuildRequires:  autoconf
 BuildRequires:  automake
 BuildRequires:  bash
@@ -234,6 +236,7 @@ Linux/UNIX environment.
 %patch16 -p1
 %patch17 -p1
 %patch18 -p1
+%patch19 -p1
 # Regenerate build scripts
 autoreconf -f -i
 
@@ -378,6 +381,9 @@ make check
 
 
 %changelog
+* Tue Apr 06 2021 Petr Pisar <ppisar@redhat.com> - 1:4.04-13
+- Add support for HPE XFS (bug #1945408)
+
 * Wed Nov 18 2020 Petr Pisar <ppisar@redhat.com> - 1:4.04-12
 - Support setting individual grace times for XFS (bug #1898549)
 
